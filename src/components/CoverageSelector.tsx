@@ -12,6 +12,7 @@ interface CoverageSelectorProps {
 
 const QUICK_CITY_NAMES = [
   'Bengaluru',
+  'Gadag',
   'Mysuru',
   'Mangaluru',
   'Mumbai',
@@ -110,20 +111,22 @@ export function CoverageSelector({
       <div className="w-full max-w-full overflow-hidden bg-slate-50 border border-slate-200 rounded-2xl p-3 sm:p-4 space-y-3">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 min-w-0">
           {/* Active Selected Area Summary */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white border border-red-200 text-red-600 flex items-center justify-center shrink-0 shadow-2xs">
-              <ActiveIcon className="w-4.5 h-4.5" aria-hidden="true" />
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-red-50 via-white to-rose-50 border border-red-200/90 text-red-600 flex items-center justify-center shrink-0 shadow-xs">
+              <ActiveIcon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-slate-500">Selected Area</p>
-              <div className="flex items-baseline gap-x-2 gap-y-0.5 flex-wrap min-w-0">
-                <span className="font-display font-bold text-sm sm:text-base text-slate-900 truncate max-w-full">
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <p className="text-xs sm:text-sm font-semibold tracking-tight text-red-700">
+                Selected Area
+              </p>
+              <div className="flex items-baseline gap-x-2.5 gap-y-0.5 flex-wrap min-w-0">
+                <span className="font-display font-extrabold text-xl sm:text-2xl lg:text-[1.75rem] tracking-[-0.025em] leading-tight bg-gradient-to-r from-slate-950 via-slate-900 to-red-700 bg-clip-text text-transparent max-w-full break-words">
                   {activeScopeSummary.title}
                 </span>
                 <span className="text-slate-300 hidden sm:inline" aria-hidden="true">
                   ·
                 </span>
-                <span className="text-xs text-slate-600 truncate max-w-full">
+                <span className="text-xs sm:text-sm font-medium text-slate-600 max-w-full">
                   {activeScopeSummary.subtitle}
                 </span>
               </div>

@@ -134,14 +134,21 @@ const DEFAULT_PERSISTED_STATE: PortalPersistedState = {
   selectedCity: 'Bengaluru',
 };
 
+function mergeById<T extends {id: string}>(existing: T[] | undefined, defaults: T[]): T[] {
+  if (!existing?.length) return defaults;
+  const seen = new Set(existing.map((item) => item.id));
+  const missing = defaults.filter((item) => !seen.has(item.id));
+  return missing.length ? [...existing, ...missing] : existing;
+}
+
 function loadInitialState(): PortalPersistedState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PERSISTED_STATE;
     const parsed = JSON.parse(raw) as Partial<PortalPersistedState>;
     return {
-      donors: parsed.donors?.length ? parsed.donors : INITIAL_DONORS,
-      bloodBanks: parsed.bloodBanks?.length ? parsed.bloodBanks : INITIAL_BLOOD_BANKS,
+      donors: mergeById(parsed.donors, INITIAL_DONORS),
+      bloodBanks: mergeById(parsed.bloodBanks, INITIAL_BLOOD_BANKS),
       requests: parsed.requests?.length ? parsed.requests : INITIAL_REQUESTS,
       users: parsed.users?.length ? parsed.users : INITIAL_USERS,
       contactLogs: parsed.contactLogs ?? [],
